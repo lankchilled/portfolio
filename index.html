@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Robson — Senior Product Designer</title>
+<meta name="description" content="Senior Product Designer with 11+ years across AI-powered search, enterprise product, and interaction design.">
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   DESIGN SYSTEM
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --ink:         #0D0D0D;
+  --ink-2:       #1A1A1A;
+  --body:        #3A3A3A;
+  --muted:       #6B6B6B;
+  --subtle:      #9A9A9A;
+  --border:      #E4E4E4;
+  --border-light:#F0F0F0;
+  --surface:     #FAFAFA;
+  --white:       #FFFFFF;
+  --nav-bg:      rgba(255,255,255,0.92);
+  --outcome-bg:  #0D0D0D;
+  --outcome-text:rgba(255,255,255,0.85);
+  --outcome-muted:rgba(255,255,255,0.4);}
+
+/* ── Dark mode ──────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --ink:         #F2F2F2;
+  --ink-2:       #E0E0E0;
+  --body:        #B0B0B0;
+  --muted:       #777777;
+  --subtle:      #555555;
+  --border:      #2A2A2A;
+  --border-light:#222222;
+  --surface:     #141414;
+  --white:       #0A0A0A;
+  --nav-bg:      rgba(10,10,10,0.92);
+  --outcome-bg:  #161616;
+  --outcome-text:rgba(255,255,255,0.8);
+  --outcome-muted:rgba(255,255,255,0.35);}
+
+[data-theme="dark"] .callout { background: #141414; }
+[data-theme="dark"] .decision-cell { background: #0A0A0A; }
+[data-theme="dark"] .screen-placeholder { background: #111; }
+
+/* keep :root token block open */
+:root {
+
+  --font:        'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:   'JetBrains Mono', 'Fira Mono', 'Menlo', monospace;
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  --max-text:  680px;
+  --max-wide:  960px;
+  --max-page: 1200px;
+
+  --radius:    3px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESET + BASE
+   ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ─────────────────────────────────────────────────────────────
+   NAVIGATION
+   ──────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-inner {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: 0 var(--space-7);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover  { color: var(--ink); }
+.nav-links a.nav-active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PAGE WRAPPER
+   ──────────────────────────────────────────────────────────── */
+.page { padding-top: 52px; }
+
+/* ─────────────────────────────────────────────────────────────
+   SECTIONS
+   ──────────────────────────────────────────────────────────── */
+.section {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-7);
+}
+
+.section--hero {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border);
+}
+
+.section--work {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HERO
+   ──────────────────────────────────────────────────────────── */
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-5);
+}
+
+.hero-name {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: var(--space-5);
+}
+
+.hero-title {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  max-width: 640px;
+  margin-bottom: var(--space-7);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  background: var(--surface);
+}
+
+.hero-meta {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.hero-link {
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.hero-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SELECTED WORK INDEX
+   ──────────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-6);
+}
+
+.work-list {
+  display: grid;
+  gap: 0;
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: baseline;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-item:last-child { border-bottom: 1px solid var(--border-light); }
+
+.work-item:hover .work-title { color: var(--ink); }
+.work-item:hover .work-arrow { opacity: 1; transform: translateX(2px); }
+
+.work-num {
+  font-size: 11px;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.work-info {}
+
+.work-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  margin-bottom: 3px;
+  transition: color 0.15s;
+}
+
+.work-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.work-tags {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.work-tag {
+  font-size: 11px;
+  color: var(--subtle);
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.work-arrow {
+  font-size: 14px;
+  color: var(--subtle);
+  margin-left: var(--space-3);
+  transition: opacity 0.15s, transform 0.15s;
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CASE STUDY LAYOUT
+   ──────────────────────────────────────────────────────────── */
+.case-study {
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+
+.case-header {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-7) var(--space-8);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.case-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.case-index {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.case-type-tag {
+  font-size: 11px;
+  color: var(--subtle);
+  letter-spacing: 0.06em;
+}
+
+.case-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+  max-width: 800px;
+}
+
+.case-subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 620px;
+  margin-bottom: var(--space-7);
+  letter-spacing: -0.01em;
+}
+
+.case-meta-row {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.case-meta-item {}
+
+.case-meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 4px;
+}
+
+.case-meta-value {
+  font-size: 13px;
+  color: var(--body);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CASE STUDY BODY
+   ──────────────────────────────────────────────────────────── */
+.case-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  max-width: var(--max-page);
+  margin: 0 auto;
+  gap: 0;
+}
+
+.case-sidebar {
+  padding: var(--space-8) var(--space-6) var(--space-8) var(--space-7);
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  border-right: 1px solid var(--border-light);
+}
+
+.case-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.case-nav a {
+  display: block;
+  font-size: 12px;
+  color: var(--subtle);
+  padding: 4px 0;
+  transition: color 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.case-nav a:hover { color: var(--ink); }
+.case-nav a.active { color: var(--ink); font-weight: 500; }
+
+/* ── Sidebar project label ────────────────────────────────────── */
+.case-sidebar-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  line-height: 1.35;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ── Dark mode toggle ────────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--subtle);
+}
+
+.theme-toggle svg { display: block; }
+
+.case-content {
+  padding: var(--space-8) var(--space-7) var(--space-10) var(--space-8);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CONTENT BLOCKS
+   ──────────────────────────────────────────────────────────── */
+.block {
+  margin-bottom: var(--space-9);
+  scroll-margin-top: 80px;
+}
+
+.block-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-4);
+}
+
+.block h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+  line-height: 1.3;
+}
+
+.block h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  margin-bottom: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.block p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--body);
+  max-width: var(--max-text);
+  margin-bottom: var(--space-4);
+}
+
+.block p:last-child { margin-bottom: 0; }
+
+.block ul {
+  list-style: none;
+  max-width: var(--max-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.block ul li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body);
+  padding-left: 16px;
+  position: relative;
+}
+
+.block ul li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--border);
+  font-weight: 400;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CALLOUT / INSIGHT BLOCKS
+   ──────────────────────────────────────────────────────────── */
+.callout {
+  border-left: 2px solid var(--border);
+  padding: var(--space-4) var(--space-5);
+  margin: var(--space-6) 0;
+  max-width: var(--max-text);
+  background: var(--surface);
+}
+
+.callout p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  font-style: italic;
+  margin: 0;
+}
+
+.callout-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-2);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STAT BLOCKS
+   ──────────────────────────────────────────────────────────── */
+.stats-row {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin: var(--space-6) 0;
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.stat {}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--subtle);
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DECISION TABLE
+   ──────────────────────────────────────────────────────────── */
+.decision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: var(--space-5) 0;
+  max-width: var(--max-text);
+  overflow: hidden;
+}
+
+.decision-cell {
+  background: var(--white);
+  padding: var(--space-4) var(--space-5);
+}
+
+.decision-cell-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-2);
+}
+
+.decision-cell p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--body);
+  margin: 0;
+  max-width: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCREEN PLACEHOLDER
+   ──────────────────────────────────────────────────────────── */
+.screen-placeholder {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--subtle);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: var(--space-6) 0;
+}
+
+.screen-placeholder--tall { height: 400px; }
+.screen-placeholder--mid  { height: 280px; }
+.screen-placeholder--short{ height: 180px; }
+
+.screen-placeholder svg {
+  opacity: 0.3;
+}
+
+.screen-caption {
+  font-size: 12px;
+  color: var(--subtle);
+  margin-top: calc(var(--space-3) * -1);
+  margin-bottom: var(--space-6);
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CONSTRAINT CHIPS
+   ──────────────────────────────────────────────────────────── */
+.constraint-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.constraint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: var(--body);
+}
+
+.constraint-chip::before {
+  content: "·";
+  color: var(--subtle);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   OUTCOME / REFLECTION
+   ──────────────────────────────────────────────────────────── */
+.outcome-block {
+  background: var(--outcome-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: var(--space-7) var(--space-8);
+  max-width: var(--max-text);
+  margin: var(--space-6) 0;
+}
+
+.outcome-block .outcome-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--outcome-muted);
+  margin-bottom: var(--space-4);
+}
+
+.outcome-block p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--outcome-text);
+  max-width: none;
+  margin-bottom: var(--space-3);
+}
+
+.outcome-block p:last-child { margin-bottom: 0; }
+
+/* ─────────────────────────────────────────────────────────────
+   ABOUT SECTION
+   ──────────────────────────────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--body);
+  margin-bottom: var(--space-5);
+  max-width: 520px;
+}
+
+.about-sidebar {}
+
+.about-meta-block {
+  margin-bottom: var(--space-6);
+}
+
+.about-meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: var(--space-3);
+}
+
+.about-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-meta-list li {
+  font-size: 13.5px;
+  color: var(--body);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FOOTER
+   ──────────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--border);
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left {
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.footer-right {
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.footer-right a {
+  color: var(--subtle);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.footer-right a:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DIVIDER
+   ──────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav-inner  { padding: 0 var(--space-5); }
+  .section    { padding: var(--space-8) var(--space-5); }
+  .case-header{ padding: var(--space-8) var(--space-5) var(--space-6); }
+
+  .case-body  {
+    grid-template-columns: 1fr;
+  }
+
+  .case-sidebar {
+    display: none;
+  }
+
+  .case-content {
+    padding: var(--space-6) var(--space-5) var(--space-8);
+  }
+
+  .about-grid { grid-template-columns: 1fr; gap: var(--space-7); }
+
+  .work-item {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .work-tags { display: none; }
+  .work-arrow { display: none; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 36px; }
+  .decision-grid { grid-template-columns: 1fr; }
+  .stats-row { gap: var(--space-5); }
+  .footer { flex-direction: column; gap: var(--space-3); text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Michael Robson</div>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#euromonitor" data-project="euromonitor">Passport AI</a></li>
+      <li><a href="#houjouvax"   data-project="houjouvax">HouJouVax</a></li>
+      <li><a href="#accessbot"   data-project="accessbot">AccessBot</a></li>
+      <li><a href="#wave"        data-project="wave">Wave</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <!-- sun icon (shown in dark mode) -->
+      <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           style="display:none">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1"  x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22"   x2="5.64"  y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1"  y1="12" x2="3"  y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"/>
+        <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- moon icon (shown in light mode) -->
+      <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="section section--hero" id="home">
+  <p class="hero-eyebrow">Senior Product Designer · Cape Town, South Africa</p>
+  <h1 class="hero-name">Michael Robson</h1>
+  <p class="hero-title">
+    Designing AI-powered, privacy-conscious, and interaction-focused
+    digital products across enterprise and consumer platforms.
+  </p>
+  <div class="hero-tags">
+    <span class="tag">AI / Search</span>
+    <span class="tag">Enterprise UX</span>
+    <span class="tag">Interaction Design</span>
+    <span class="tag">Systems Thinking</span>
+    <span class="tag">Privacy-First Design</span>
+    <span class="tag">Product Discovery</span>
+    <span class="tag">Onboarding Systems</span>
+    <span class="tag">UX Strategy</span>
+  </div>
+  <div class="hero-meta">
+    <a href="mailto:mike@lankchilled.com" class="hero-link">mike@lankchilled.com</a>
+    <a href="#work" class="hero-link">Selected Work ↓</a>
+    <a href="Michael_Robson_Resume_2026.pdf" class="hero-link">Resume PDF</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     WORK INDEX
+     ════════════════════════════════════════════════════════ -->
+<section class="section section--work" id="work">
+  <p class="section-label">Selected Work</p>
+  <div class="work-list">
+
+    <a href="#euromonitor" class="work-item">
+      <span class="work-num">01</span>
+      <div class="work-info">
+        <div class="work-title">Euromonitor — Passport AI Search</div>
+        <div class="work-desc">Unified AI-powered search and assistant experience for a global enterprise market intelligence platform.</div>
+      </div>
+      <div class="work-tags">
+        <span class="work-tag">Enterprise</span>
+        <span class="work-tag">AI / Search</span>
+        <span class="work-tag">2024–Present</span>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="#houjouvax" class="work-item">
+      <span class="work-num">02</span>
+      <div class="work-info">
+        <div class="work-title">HouJouVax</div>
+        <div class="work-desc">Privacy-first mobile vaccination pass platform. 10,000+ passes generated globally. Zero user data stored.</div>
+      </div>
+      <div class="work-tags">
+        <span class="work-tag">Privacy Design</span>
+        <span class="work-tag">Mobile</span>
+        <span class="work-tag">2021</span>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="#accessbot" class="work-item">
+      <span class="work-num">03</span>
+      <div class="work-info">
+        <div class="work-title">AccessBot</div>
+        <div class="work-desc">Adaptive authentication architecture collapsing sign-up and log-in into a single conversational flow.</div>
+      </div>
+      <div class="work-tags">
+        <span class="work-tag">Interaction Design</span>
+        <span class="work-tag">Auth Systems</span>
+        <span class="work-tag">2017</span>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="#wave" class="work-item">
+      <span class="work-num">04</span>
+      <div class="work-info">
+        <div class="work-title">Wave</div>
+        <div class="work-desc">Experimental privacy-focused messaging platform exploring alternative interaction models and digital wallet design.</div>
+      </div>
+      <div class="work-tags">
+        <span class="work-tag">Interaction Architecture</span>
+        <span class="work-tag">Mobile</span>
+        <span class="work-tag">2018–2021</span>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="#classmate" class="work-item">
+      <span class="work-num">05</span>
+      <div class="work-info">
+        <div class="work-title">ClassMate</div>
+        <div class="work-desc">Multi-user education platform redesign simplifying complex school management workflows across three distinct user personas.</div>
+      </div>
+      <div class="work-tags">
+        <span class="work-tag">Enterprise UX</span>
+        <span class="work-tag">Systems</span>
+        <span class="work-tag">2022</span>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASE STUDY 01 — EUROMONITOR
+     ════════════════════════════════════════════════════════ -->
+<article class="case-study" id="euromonitor">
+
+  <div class="case-header">
+    <div class="case-eyebrow">
+      <span class="case-index">Case Study 01</span>
+      <span class="case-type-tag">Enterprise · AI · Search · Leadership</span>
+    </div>
+    <h2 class="case-title">Euromonitor International — Passport AI Search Experience</h2>
+    <p class="case-subtitle">
+      Designing a unified AI-powered search and assistant experience for one of the world's
+      largest global market intelligence platforms — under significant ambiguity, leadership pressure,
+      and enterprise-scale constraints.
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label">Company</div>
+        <div class="case-meta-value">Euromonitor International</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Platform</div>
+        <div class="case-meta-value">Passport (Global Market Intelligence)</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Role</div>
+        <div class="case-meta-value">Senior Product Designer (Acting Design Lead)</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Timeline</div>
+        <div class="case-meta-value">2024 – Present</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Scope</div>
+        <div class="case-meta-value">AI Search · Assistant UX · Enterprise Design System</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <aside class="case-sidebar">
+      <div class="case-sidebar-title">Passport AI Search<br>Euromonitor</div>
+      <ul class="case-nav">
+        <li><a href="#em-context">Context</a></li>
+        <li><a href="#em-situation">The Situation</a></li>
+        <li><a href="#em-challenge">Challenge</a></li>
+        <li><a href="#em-constraints">Constraints</a></li>
+        <li><a href="#em-discovery">Discovery</a></li>
+        <li><a href="#em-approach">Approach</a></li>
+        <li><a href="#em-decisions">Product Decisions</a></li>
+        <li><a href="#em-interaction">Interaction Design</a></li>
+        <li><a href="#em-systems">System Design</a></li>
+        <li><a href="#em-outcome">Outcome</a></li>
+        <li><a href="#em-reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-content">
+
+      <div class="block" id="em-context">
+        <p class="block-label">Context</p>
+        <h2>A critical moment for a platform used by thousands of enterprise researchers</h2>
+        <p>
+          Euromonitor International maintains one of the world's largest repositories of global
+          market intelligence — industry reports, consumer data, and strategic analysis spanning
+          210 countries and dozens of industries. Passport is the SaaS platform through which
+          enterprise clients — Fortune 500 strategy teams, global consulting firms, investment
+          analysts, and government research bodies — access this intelligence.
+        </p>
+        <p>
+          The platform is mission-critical. Researchers rely on it to make business-critical
+          decisions. When the information is hard to find, the cost isn't a bad user experience
+          — it's hours of wasted analyst time, missed insights, and eroded trust in the product.
+        </p>
+        <p>
+          In 2024, Euromonitor committed to a significant AI initiative: redesigning the search
+          and discovery experience for Passport, integrating large language model capabilities
+          to surface intelligence more effectively. It was the right problem. The execution
+          path was not clearly defined.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-situation">
+        <p class="block-label">The Situation</p>
+        <h2>Stepping into a leadership gap at a critical delivery moment</h2>
+        <p>
+          I joined Euromonitor as a Senior Product Designer in 2024. Within four months of
+          joining, senior design leadership departed the organisation. The AI search initiative
+          was already underway. Stakeholders had committed to timelines. Product and engineering
+          teams were waiting for design direction.
+        </p>
+        <p>
+          There was no handover. No design documentation to inherit. No clear product brief.
+          Just a platform, an initiative, a set of stakeholders with competing priorities —
+          and significant delivery pressure.
+        </p>
+        <div class="callout">
+          <div class="callout-label">The real brief</div>
+          <p>"We need to ship an AI-powered search experience for Passport. Design leadership
+          has left. You're the most senior designer available. What needs to happen, and how
+          do we get there?"</p>
+        </div>
+        <p>
+          This is the kind of moment that defines whether a senior designer can operate
+          strategically — or just execute when conditions are clear. I chose to treat the
+          ambiguity as the actual design problem.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-challenge">
+        <p class="block-label">Challenge</p>
+        <h2>The problem behind the problem</h2>
+        <p>
+          The stated problem was "improve search." The actual problem was considerably more
+          complex.
+        </p>
+        <p>
+          Passport's search experience had grown organically over many years. Information
+          was fragmented across sections. The search model was largely keyword-dependent —
+          a poor match for how sophisticated analysts think about research problems. Users
+          didn't search for keywords. They searched for answers to business questions, patterns
+          across markets, comparisons between categories, and contextual intelligence that
+          keyword matching couldn't surface.
+        </p>
+        <p>
+          Adding AI to a fragmented search experience doesn't fix the fragmentation — it
+          amplifies it. An AI that surfaces confident-sounding answers from an incoherent
+          information architecture is more dangerous than no AI at all.
+        </p>
+        <div class="callout">
+          <div class="callout-label">Key insight</div>
+          <p>The problem wasn't "how do we add AI to search?" — it was "what does trustworthy
+          AI-assisted research discovery look like for expert users who make decisions based
+          on what we show them?"</p>
+        </div>
+        <p>
+          Trust, transparency, and information confidence were as much a part of the design
+          problem as the interaction model itself.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-constraints">
+        <p class="block-label">Constraints</p>
+        <h2>Designing with significant real-world constraints</h2>
+        <div class="constraint-list">
+          <span class="constraint-chip">Enterprise legacy architecture</span>
+          <span class="constraint-chip">No design handover or documentation</span>
+          <span class="constraint-chip">Senior leadership gap</span>
+          <span class="constraint-chip">Committed delivery timeline</span>
+          <span class="constraint-chip">High-sophistication user base</span>
+          <span class="constraint-chip">Data governance requirements</span>
+          <span class="constraint-chip">Cross-departmental stakeholder alignment</span>
+          <span class="constraint-chip">LLM capability limitations</span>
+          <span class="constraint-chip">Must not disrupt existing workflows</span>
+        </div>
+        <p>
+          Enterprise users are unforgiving when AI gets things wrong. A consumer product
+          can ship a rough AI experience and iterate on user feedback. An enterprise market
+          intelligence platform cannot. Researchers citing AI-generated summaries in board
+          presentations need to trust that what they're reading is accurate, sourced,
+          and reproducible.
+        </p>
+        <p>
+          This meant every interaction design decision had to balance capability with
+          transparency — and "we don't know" had to be a valid, well-designed system state.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-discovery">
+        <p class="block-label">Discovery & Thinking</p>
+        <h2>Mapping how expert researchers actually think about information</h2>
+        <p>
+          Before designing anything, I focused on understanding the mental models driving
+          the most valuable research workflows in Passport. I worked alongside product managers,
+          data scientists, and stakeholders to map the actual topology of how users navigated
+          the platform — not the intended information architecture, but the real one revealed
+          by usage patterns and user sessions.
+        </p>
+        <h3>Two distinct search modes</h3>
+        <p>
+          What emerged clearly was that Passport users operated in two fundamentally
+          different research modes — often within the same session:
+        </p>
+        <div class="decision-grid">
+          <div class="decision-cell">
+            <div class="decision-cell-label">Exploratory Mode</div>
+            <p>Broad, open-ended. The researcher knows the domain but not exactly what
+            they're looking for. "What's happening in Southeast Asian personal care?" They
+            need orientation, context, and surfaced connections — not a list of results.</p>
+          </div>
+          <div class="decision-cell">
+            <div class="decision-cell-label">Precision Mode</div>
+            <p>Specific, targeted. The researcher has a clear question and needs a direct
+            answer with clear sourcing. "What was the CAGR for packaged food in Brazil from
+            2018–2023?" They need accuracy, attribution, and confidence signals.</p>
+          </div>
+        </div>
+        <p>
+          Existing search treated both modes identically. A single keyword-driven results
+          page that served neither particularly well. This was the core interaction
+          architecture problem to solve.
+        </p>
+        <h3>The trust problem with AI in research</h3>
+        <p>
+          Through stakeholder sessions and reviewing user feedback, one concern emerged
+          consistently: confidence in AI-generated content. Enterprise researchers have been
+          burned by hallucinations, outdated data, and unsourced summaries in other tools.
+          The design problem was as much about rebuilding trust in AI as it was about
+          improving information discovery.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-approach">
+        <p class="block-label">Approach</p>
+        <h2>Designing for the research mental model, not the query</h2>
+        <p>
+          The design approach I established was built around a single principle: the interface
+          should understand what kind of research task the user is performing and respond
+          accordingly — not just match keywords to documents.
+        </p>
+        <p>
+          This required rethinking search not as a retrieval mechanism but as a research
+          companion — something that could orient the user within the information landscape,
+          surface non-obvious connections, and give them tools to drill into precision when
+          they needed it.
+        </p>
+        <p>
+          I worked iteratively with product managers and engineers across three concurrent
+          tracks: the search surface itself, the AI assistant experience, and the broader
+          information architecture that both depended on.
+        </p>
+        <div class="screen-placeholder screen-placeholder--tall">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+          <span>[ Passport AI Search Interface — Screenshot ]</span>
+        </div>
+        <p class="screen-caption">Unified search surface with context-aware AI results layer. Full case study screens available on request.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-decisions">
+        <p class="block-label">Product Decisions</p>
+        <h2>Four decisions that shaped the direction</h2>
+
+        <h3>1. Unified search entry point</h3>
+        <p>
+          The existing experience distributed search across multiple sections of the platform.
+          Users needed to know which section to search before they could find anything. I
+          consolidated this into a single, context-aware search surface — one entry point
+          that understood the user's current context and adapted its behaviour accordingly.
+          This reduced the navigational overhead that was costing users time before the
+          search even began.
+        </p>
+
+        <h3>2. Intent disambiguation over instant results</h3>
+        <p>
+          Rather than firing results immediately on query submission, I designed a pattern
+          that allowed the system to ask a clarifying question when query intent was ambiguous.
+          This was a deliberate trade-off: a half-second of added friction in exchange for
+          significantly more relevant results. For an enterprise research context, this
+          trade-off was clearly worth making — a wrong result set costs researchers much
+          more time than a brief disambiguation step.
+        </p>
+
+        <h3>3. Explicit confidence and source attribution</h3>
+        <p>
+          Every AI-generated summary or answer surface includes visible source attribution
+          and a confidence indicator. This was non-negotiable given the user base. A researcher
+          citing Euromonitor data in a strategic recommendation needs to know exactly where
+          that data came from, how current it is, and whether the AI is interpolating or
+          directly surfacing a source.
+        </p>
+
+        <h3>4. Graceful AI uncertainty states</h3>
+        <p>
+          Rather than hiding or masking low-confidence AI responses, I designed explicit
+          "low confidence" states — clear system communication that says "we're not certain
+          about this, here's what we do know, here's how to explore further." This was
+          strategically important: an AI that admits uncertainty is far more trustworthy
+          than one that always sounds confident.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-interaction">
+        <p class="block-label">Interaction Design</p>
+        <h2>Designing for the spectrum between exploration and precision</h2>
+        <p>
+          The most technically interesting interaction design challenge was building a results
+          architecture that could serve both exploratory and precision research modes from
+          the same surface.
+        </p>
+        <p>
+          The solution I designed uses query intent signals — derived from query structure,
+          user context, and session history — to determine which mode the system should
+          lead with. Broad, open queries trigger an overview-first pattern: a landscape
+          view of the topic with contextual clusters and signals pointing toward deeper
+          content. Precise queries surface direct answers with clear attribution and
+          confidence signals.
+        </p>
+        <p>
+          Users can shift between modes within the same session — the interface provides
+          clear affordances for moving from "give me an overview" to "I need the exact
+          number," and back. This mode-switching was designed to feel fluid and low-cost
+          rather than a hard context switch.
+        </p>
+
+        <div class="screen-placeholder screen-placeholder--mid">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <span>[ Search Results — Exploratory Mode ]</span>
+        </div>
+        <p class="screen-caption">Overview-first result pattern for broad exploratory queries.</p>
+
+        <div class="screen-placeholder screen-placeholder--mid">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>[ Direct Answer — Precision Mode with Source Attribution ]</span>
+        </div>
+        <p class="screen-caption">Precision response with explicit confidence level and source citation.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-systems">
+        <p class="block-label">System Design Thinking</p>
+        <h2>Search as infrastructure, not a feature</h2>
+        <p>
+          One of the most important decisions I made early was to resist treating this as
+          a search feature redesign. I pushed for — and eventually secured alignment on —
+          treating the AI search capability as platform infrastructure that other parts of
+          the product could build on.
+        </p>
+        <p>
+          This meant the design work included defining shared patterns for how AI-generated
+          content surfaces across the platform: the same confidence indicators, the same
+          source attribution components, the same uncertainty states — whether a user
+          encounters AI assistance in search, in a report summary, or in an assistant
+          interaction. Consistency here wasn't aesthetic — it was trust infrastructure.
+        </p>
+        <p>
+          I documented these patterns into a nascent AI component library, building toward
+          a shared design system for AI-generated content surfaces that the team could
+          extend rather than reinvent.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-outcome">
+        <p class="block-label">Outcome</p>
+        <div class="outcome-block">
+          <div class="outcome-label">Result</div>
+          <p>
+            The unified AI search experience shipped to Passport. Specific performance metrics
+            are confidential, but the initiative moved from a state of significant ambiguity
+            and design leadership gap to a shipped product with a defined interaction architecture,
+            a coherent AI content system, and a design foundation the team can build on.
+          </p>
+          <p>
+            Operating across product discovery, interaction design, stakeholder alignment,
+            and systems design simultaneously — under delivery pressure and without senior
+            design management — this project represents the clearest example in my work of
+            what senior product design looks like in practice.
+          </p>
+          <p>
+            Specific metrics, screen recordings, and detailed case study materials are
+            available for discussion in an interview context.
+          </p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="em-reflection">
+        <p class="block-label">Reflection</p>
+        <h2>What this project clarified about senior design work</h2>
+        <p>
+          The most significant learning from this project wasn't about AI or search interaction
+          patterns — it was about how much of senior design work is about holding clarity
+          in ambiguous situations.
+        </p>
+        <p>
+          When there's no design lead, no clear brief, and significant delivery pressure,
+          someone needs to articulate "this is what we're building, this is why, and this
+          is how we'll know if it's working." That clarity — more than any individual design
+          decision — is what allowed the team to move forward with confidence.
+        </p>
+        <p>
+          I also learned that trust is the most underrated design material in AI products.
+          The interactions that matter most aren't the ones where the AI performs well —
+          they're the ones where the AI doesn't perform well, and the user can tell.
+          Designing for graceful failure is not a nice-to-have. For enterprise users, it's
+          the whole game.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASE STUDY 02 — HOUJOUVAX
+     ════════════════════════════════════════════════════════ -->
+<article class="case-study" id="houjouvax">
+
+  <div class="case-header">
+    <div class="case-eyebrow">
+      <span class="case-index">Case Study 02</span>
+      <span class="case-type-tag">Privacy Design · Mobile · Rapid Execution</span>
+    </div>
+    <h2 class="case-title">HouJouVax — Privacy-First Vaccination Pass Platform</h2>
+    <p class="case-subtitle">
+      Designing a zero-data-storage COVID-19 vaccination pass system in 7 days.
+      10,000+ passes generated globally. A case study in trust, constraint, and
+      privacy-first product design.
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label">Type</div>
+        <div class="case-meta-value">Solo Product Design &amp; Build</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Live</div>
+        <div class="case-meta-value">October 2021 – October 2022</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Outcome</div>
+        <div class="case-meta-value">10,000+ passes · Zero user data stored</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Markets</div>
+        <div class="case-meta-value">South Africa, EU, Canada</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <aside class="case-sidebar">
+      <div class="case-sidebar-title">HouJouVax<br>Privacy Pass Platform</div>
+      <ul class="case-nav">
+        <li><a href="#hj-context">Context</a></li>
+        <li><a href="#hj-problem">Problem</a></li>
+        <li><a href="#hj-constraints">Constraints</a></li>
+        <li><a href="#hj-thinking">Thinking</a></li>
+        <li><a href="#hj-privacy">Privacy Architecture</a></li>
+        <li><a href="#hj-design">Design Decisions</a></li>
+        <li><a href="#hj-outcome">Outcome</a></li>
+        <li><a href="#hj-reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-content">
+
+      <div class="block" id="hj-context">
+        <p class="block-label">Context</p>
+        <h2>A product gap created by a government PDF</h2>
+        <p>
+          In October 2021, South Africa's COVID-19 vaccination rollout had produced a
+          notable product failure: the official vaccination certificate was a static PDF.
+          In a global context where Australia, the UK, and the US had shipped mobile pass
+          solutions — digital, wallet-compatible, scannable — South African travellers
+          were navigating international borders with printed paper certificates.
+        </p>
+        <p>
+          I was preparing to travel to London. The friction was personal and immediate.
+          More importantly, it was a solvable design problem.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-problem">
+        <p class="block-label">Problem</p>
+        <h2>The problem wasn't technical — it was trust</h2>
+        <p>
+          Converting a QR code from a PDF into a mobile wallet pass is, technically,
+          a relatively contained engineering problem. But designing something that
+          thousands of people would trust with their sensitive health data is a
+          fundamentally different challenge.
+        </p>
+        <p>
+          The central design problem was: how do you build a public utility tool that
+          handles sensitive personal health data — while making the trust model
+          completely transparent, and earning that trust from users who have every
+          reason to be sceptical?
+        </p>
+        <div class="callout">
+          <div class="callout-label">The real constraint</div>
+          <p>"The architecture must be designed so that it is technically impossible to
+          retain user data — not just a privacy policy promise, but a structural
+          guarantee. If there's nothing to breach, there's nothing to fear."</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-constraints">
+        <p class="block-label">Constraints</p>
+        <h2>7 days. Solo. Must not store a single byte of user data.</h2>
+        <div class="constraint-list">
+          <span class="constraint-chip">7-day build window</span>
+          <span class="constraint-chip">Solo designer and builder</span>
+          <span class="constraint-chip">Zero user data storage — architectural requirement</span>
+          <span class="constraint-chip">Support iOS Wallet and Android</span>
+          <span class="constraint-chip">Multi-country QR certificate support</span>
+          <span class="constraint-chip">Free for all users</span>
+          <span class="constraint-chip">Must work for non-technical users</span>
+          <span class="constraint-chip">No app download required</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-thinking">
+        <p class="block-label">Thinking</p>
+        <h2>Starting from the trust architecture, not the interface</h2>
+        <p>
+          Most product design starts with the user flow. For HouJouVax, I started with
+          the data architecture. The trust model had to be structural — meaning the
+          system had to be designed in a way where storing user data wasn't just
+          against policy, it was technically unnecessary.
+        </p>
+        <p>
+          The core insight was that all the data needed to generate a wallet pass lives
+          inside the QR code already encoded in the government certificate. If the
+          generation process happened entirely in the user's browser — the PDF uploaded,
+          the QR decoded, the pass generated, the download triggered, and the data
+          discarded — the server never needed to touch the sensitive content at all.
+        </p>
+        <p>
+          Only a cryptographic signature — not health data — passed through the server.
+          This wasn't a UX decision. It was an architectural commitment that made the
+          entire privacy story credible.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-privacy">
+        <p class="block-label">Privacy Architecture</p>
+        <h2>Privacy by design, not by policy</h2>
+        <p>
+          "Privacy-first" is a phrase that gets used loosely. In most cases it means
+          "we try not to collect more data than we need." HouJouVax took a more radical
+          position: zero data collected, zero data stored — and the system architecture
+          was designed to make this structurally true rather than policy-dependent.
+        </p>
+        <p>
+          The privacy page wasn't an afterthought — it was a primary product surface.
+          Users needed to understand, in plain language, exactly what happened to their
+          data when they uploaded their certificate. "Your vaccination data is processed
+          exclusively in your browser. Only a cryptographic hash is sent to our server.
+          We do not access any of your data, and your certificate cannot be shared."
+        </p>
+        <p>
+          This transparency — verified by independent privacy audits shared publicly —
+          was the foundation of the product's credibility. When media and users
+          independently verified the privacy claims, the trust became organic.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-value">10,000+</div>
+            <div class="stat-label">Passes generated globally</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Days from idea to live product</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">User data records stored</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Countries / QR standards supported</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-design">
+        <p class="block-label">Design Decisions</p>
+        <h2>Reducing the interface to its minimum viable trust surface</h2>
+        <p>
+          Given the time constraint and the user population — which ranged from
+          tech-savvy early adopters to older travellers navigating their first
+          digital document — the interface had to be radically simple.
+        </p>
+        <p>
+          Two actions: Upload PDF. Save to Wallet. The entire product interaction was
+          two steps with one outcome. Every design decision was evaluated against
+          whether it added clarity or added friction.
+        </p>
+        <p>
+          The privacy statement appeared before the upload action — not buried in a
+          terms modal, but as a visible, prominent summary of what was about to happen
+          to the user's data. This was a deliberate inversion of the standard UX
+          pattern that buries privacy information. If users were going to trust the
+          product, they needed to understand it before acting — not after.
+        </p>
+
+        <div class="screen-placeholder screen-placeholder--tall">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <span>[ HouJouVax — Upload Interface ]</span>
+        </div>
+        <p class="screen-caption">Two-step interface: upload, save. Privacy statement surfaced before action, not after.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-outcome">
+        <p class="block-label">Outcome</p>
+        <div class="outcome-block">
+          <div class="outcome-label">Result</div>
+          <p>
+            HouJouVax was live for one year, generating over 10,000 passes globally.
+            Independent verification of the privacy architecture was published and shared
+            widely. Media coverage was organic — driven entirely by users sharing the
+            product because it worked and they trusted it.
+          </p>
+          <p>
+            The product was endorsed and shared by public health communicators,
+            journalists, and civic tech communities — not because of marketing, but
+            because the privacy claims were independently verifiable and the experience
+            was genuinely simple.
+          </p>
+          <p>
+            This project demonstrated that privacy-first design doesn't require
+            complexity — it requires architectural commitment. When you design the
+            system so that it literally cannot collect what it doesn't need, the trust
+            story tells itself.
+          </p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="hj-reflection">
+        <p class="block-label">Reflection</p>
+        <h2>Privacy as a design decision, not a compliance requirement</h2>
+        <p>
+          Most products treat privacy as a legal obligation to be managed, not a product
+          value to be designed for. HouJouVax was an experiment in the opposite approach
+          — starting with "what if the system was architecturally incapable of privacy
+          violations?" and working backwards to the product experience.
+        </p>
+        <p>
+          The result was a product that didn't need to ask for trust — it earned it
+          structurally. That's the design principle I've carried forward into subsequent
+          work, particularly in enterprise and AI contexts where data trust is a
+          first-order concern.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASE STUDY 03 — ACCESSBOT
+     ════════════════════════════════════════════════════════ -->
+<article class="case-study" id="accessbot">
+
+  <div class="case-header">
+    <div class="case-eyebrow">
+      <span class="case-index">Case Study 03</span>
+      <span class="case-type-tag">Interaction Design · Authentication · Onboarding Architecture</span>
+    </div>
+    <h2 class="case-title">AccessBot — Adaptive Authentication Architecture</h2>
+    <p class="case-subtitle">
+      Collapsing sign-up and log-in into a single adaptive flow — reducing interaction
+      cost, eliminating redundant fields, and designing an authentication system that
+      responds to what it knows rather than what it assumes.
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label">Type</div>
+        <div class="case-meta-value">Interaction Architecture / Concept</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Year</div>
+        <div class="case-meta-value">2017</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Stress Tested</div>
+        <div class="case-meta-value">Live inside Wave messaging app</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <aside class="case-sidebar">
+      <div class="case-sidebar-title">AccessBot<br>Auth Architecture</div>
+      <ul class="case-nav">
+        <li><a href="#ab-context">Context</a></li>
+        <li><a href="#ab-problem">Problem</a></li>
+        <li><a href="#ab-thinking">Thinking</a></li>
+        <li><a href="#ab-architecture">Architecture</a></li>
+        <li><a href="#ab-interaction">Interaction Design</a></li>
+        <li><a href="#ab-outcome">Outcome</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-content">
+
+      <div class="block" id="ab-context">
+        <p class="block-label">Context</p>
+        <h2>The authentication problem that nobody questions</h2>
+        <p>
+          Authentication flows are one of the most-designed, least-questioned surfaces in
+          digital product. Every app has a sign-up screen and a log-in screen. They are
+          almost always separate. They almost always ask for more than they need. And they
+          are almost always the first experience a new user has with a product.
+        </p>
+        <p>
+          I became interested in the assumption embedded in this pattern: that the system
+          doesn't know anything about you until you explicitly tell it whether you're new
+          or returning. But the system could know this — the moment you provide your phone
+          number, the system can check whether you exist in the database. So why design
+          as if it can't?
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="ab-problem">
+        <p class="block-label">Problem</p>
+        <h2>9 interaction steps where 3 would do</h2>
+        <p>
+          I mapped the standard sign-up + log-in flow for a typical mobile app: 9 discrete
+          interaction steps across two separate interfaces, with duplicated fields and a
+          hard binary choice ("Sign Up" / "Log In") presented before the system has
+          enough information to know which path is correct.
+        </p>
+        <p>
+          The structural problem: the user is being asked to make a decision that the
+          system could make on their behalf, if the flow were designed around what the
+          system knows rather than what it assumes.
+        </p>
+        <div class="decision-grid">
+          <div class="decision-cell">
+            <div class="decision-cell-label">Conventional Flow (9 steps)</div>
+            <p>Choose: Sign Up or Log In → Enter phone → Enter password → Confirm email
+            (or) → OTP → Accept T&amp;Cs → Confirm password → Log in</p>
+          </div>
+          <div class="decision-cell">
+            <div class="decision-cell-label">AccessBot Flow (3 steps)</div>
+            <p>Enter phone → OTP verification → System resolves: new user (sign-up) or
+            returning user (log-in automatically). Done.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="ab-thinking">
+        <p class="block-label">Thinking</p>
+        <h2>Designing from the system's knowledge, not the user's declaration</h2>
+        <p>
+          The key insight was that authentication has a natural starting point that
+          applies to both new and returning users: the identifier (phone number). Once
+          the identifier is provided and verified via OTP, the system knows everything
+          it needs to route correctly — whether to complete a new account creation
+          or to authenticate an existing session.
+        </p>
+        <p>
+          This reframing eliminated the "Sign Up / Log In" choice entirely. The system
+          becomes adaptive rather than declarative: it responds to what it knows,
+          not what the user predicts about themselves.
+        </p>
+        <div class="callout">
+          <div class="callout-label">Design principle</div>
+          <p>Ask the user only for what you don't already have. Use what you know to
+          reduce what they need to do. The interface should be as brief as the
+          information architecture allows.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="ab-architecture">
+        <p class="block-label">Architecture</p>
+        <h2>A single flow, two outcomes</h2>
+        <p>
+          The AccessBot flow works as a single interface regardless of whether the
+          user is new or returning:
+        </p>
+        <ul>
+          <li>User enters phone number — the universal identifier</li>
+          <li>System sends OTP — verification occurs regardless of user status</li>
+          <li>Upon verification, system queries the database: does this identifier exist?</li>
+          <li>If yes: authenticate and proceed to the app (log-in, sub-second)</li>
+          <li>If no: surface minimal sign-up step (accept T&amp;Cs) — account created and authenticated in the same flow</li>
+        </ul>
+        <p>
+          The conversational interface framing was deliberate — it made the adaptive
+          nature of the flow feel natural rather than mechanical. The system responds
+          to the user's input as if it understands the context, because it does.
+        </p>
+
+        <div class="screen-placeholder screen-placeholder--tall">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>[ AccessBot — Single Interface Flow ]</span>
+        </div>
+        <p class="screen-caption">One interface, two outcomes. The system routes silently based on identifier lookup.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="ab-interaction">
+        <p class="block-label">Interaction Design</p>
+        <h2>Interaction timing as a quality signal</h2>
+        <p>
+          One of the most valuable outputs of stress-testing AccessBot inside the Wave
+          app was the interaction timing data:
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-value">2.5s</div>
+            <div class="stat-label">Phone verification</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">1.0s</div>
+            <div class="stat-label">New user sign-up</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0.5s</div>
+            <div class="stat-label">Returning user log-in</div>
+          </div>
+        </div>
+        <p>
+          These numbers matter not because speed is the goal, but because they validate
+          the architectural assumption: when you remove unnecessary steps, the system
+          becomes genuinely faster — not just perceptually faster.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="ab-outcome">
+        <p class="block-label">Outcome &amp; Reflection</p>
+        <h2>Interaction reduction as a design value</h2>
+        <div class="outcome-block">
+          <div class="outcome-label">Result</div>
+          <p>
+            AccessBot was successfully stress-tested as the authentication layer for
+            Wave, validating the flow architecture under real usage conditions. The
+            pattern held across both new user acquisition and returning user retention.
+          </p>
+          <p>
+            The broader learning from this project is that the most impactful interaction
+            design decisions are often subtractive rather than additive. The best thing
+            you can do with an authentication flow is remove the decisions that the
+            system can make on the user's behalf — and build for the user you actually
+            have, not the user you imagined when you designed the form.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASE STUDY 04 — WAVE
+     ════════════════════════════════════════════════════════ -->
+<article class="case-study" id="wave">
+
+  <div class="case-header">
+    <div class="case-eyebrow">
+      <span class="case-index">Case Study 04</span>
+      <span class="case-type-tag">Interaction Architecture · Privacy · Communication Systems</span>
+    </div>
+    <h2 class="case-title">Wave — Rethinking the Interaction Model for Mobile Messaging</h2>
+    <p class="case-subtitle">
+      An end-to-end exploration of what private, intentional communication could look like
+      if you discarded the assumptions built into every messaging app since iMessage.
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label">Type</div>
+        <div class="case-meta-value">Product Design · Mobile · Personal Project</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Timeline</div>
+        <div class="case-meta-value">2018 – 2021</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Versions</div>
+        <div class="case-meta-value">v1.0 (shipped) → v2.0 (rich messaging) → v2.A (wallet)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <aside class="case-sidebar">
+      <div class="case-sidebar-title">Wave<br>Messaging Platform</div>
+      <ul class="case-nav">
+        <li><a href="#wv-context">Context</a></li>
+        <li><a href="#wv-premise">Premise</a></li>
+        <li><a href="#wv-interaction">Interaction Model</a></li>
+        <li><a href="#wv-privacy">Privacy Design</a></li>
+        <li><a href="#wv-evolution">Evolution</a></li>
+        <li><a href="#wv-reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-content">
+
+      <div class="block" id="wv-context">
+        <p class="block-label">Context</p>
+        <h2>What would messaging look like if you started from different assumptions?</h2>
+        <p>
+          Wave started as a single interaction experiment: what if messages were designed
+          to be ephemeral by default — shown once, word-by-word, in a way that created
+          genuine presence rather than a persistent archive? The inspiration came from
+          speed-reading research demonstrating that sequential word display dramatically
+          improved comprehension and focus.
+        </p>
+        <p>
+          That single experiment grew into a full product exploration spanning three years
+          and multiple versions — each iteration building on the previous and pushing
+          further into what privacy-first, interaction-intentional messaging could become.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="wv-premise">
+        <p class="block-label">Premise</p>
+        <h2>Challenging the assumptions built into every messaging app</h2>
+        <p>
+          Mainstream messaging apps share a set of design assumptions that are rarely
+          questioned: persistent message history, visible read receipts, screenshot
+          capability, sender identity always visible. These assumptions made sense in
+          2009 when iMessage was designed. They are not laws of messaging physics.
+        </p>
+        <p>
+          Wave's design premise was: what happens to communication behaviour when you
+          change these defaults? Some answers:
+        </p>
+        <ul>
+          <li><strong>WaveFlash</strong> — messages sent and displayed word-by-word, viewable once, screenshot-protected. Reduces performative communication; increases presence.</li>
+          <li><strong>One Inbox</strong> — removing the chat list entirely. All conversations flow into a single surface, ordered by recency. Reduces the anxiety of "managing" conversations.</li>
+          <li><strong>Anti-screen recording</strong> — structural protection against passive surveillance within conversations.</li>
+          <li><strong>Custom contact names</strong> — disconnecting platform identity from contact identity, giving users agency over their relational context.</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="wv-interaction">
+        <p class="block-label">Interaction Model</p>
+        <h2>Designing around communication intent, not communication volume</h2>
+        <p>
+          The most consequential interaction design decision in Wave v1 was the One Inbox
+          model. Traditional messaging UX is organised around contacts — you navigate to
+          a person, then to the conversation. Wave inverted this: the conversation surface
+          is the home surface, and contact navigation is secondary.
+        </p>
+        <p>
+          This small architectural change had significant behavioural implications:
+          it reduced the friction of spontaneous communication, while also removing the
+          persistent pressure of "unread" conversation badges across multiple threads.
+          You see what's most recent. You respond or you don't.
+        </p>
+        <div class="screen-placeholder screen-placeholder--tall">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>[ Wave v1 — One Inbox Interface ]</span>
+        </div>
+        <p class="screen-caption">One Inbox model: all conversations, one surface. No chat list, no management overhead.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="wv-privacy">
+        <p class="block-label">Privacy Design</p>
+        <h2>Privacy as interaction design, not security theatre</h2>
+        <p>
+          Wave's privacy model was designed to be structural rather than declarative.
+          256-bit symmetric AES encryption for all messages. Screenshot protection
+          embedded at the OS level. Anti-screen recording as a default. Sender anonymity
+          in WaveFlash messages — the name is withheld when the message opens.
+        </p>
+        <p>
+          These weren't checkbox features. Each one was a deliberate product decision
+          that changed how communication felt. Privacy that changes communication
+          behaviour — toward more genuine, less performative interaction — is a design
+          goal, not just a compliance requirement.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="wv-evolution">
+        <p class="block-label">Evolution</p>
+        <h2>From interaction experiment to full product system</h2>
+        <p>
+          Wave evolved significantly across versions. v1 proved the core interaction
+          hypothesis but lacked the features users familiar with modern messaging expected.
+          User feedback was clear: the novel interaction model was compelling, but the
+          missing features (voice notes, rich media, group messaging) created too much
+          friction for adoption.
+        </p>
+        <p>
+          v2 expanded to full rich messaging while preserving the privacy architecture.
+          v2.A explored the integration of a digital wallet — p2p payments, prepaid
+          services, and financial transactions embedded in the messaging surface. This
+          was less an ambition to compete with financial super-apps and more an exploration
+          of what it meant to design money as a conversational act.
+        </p>
+        <p>
+          Each version was a deliberate experiment — shipping, observing, learning,
+          and designing the next iteration with a clearer understanding of the problem.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="wv-reflection">
+        <p class="block-label">Reflection</p>
+        <div class="outcome-block">
+          <div class="outcome-label">What Wave taught about interaction architecture</div>
+          <p>
+            Wave was the project that most directly shaped how I think about interaction
+            design as a discipline. The questions it forced — what are we actually
+            optimising for when we design a messaging app? what does intentional
+            communication look like? what happens when privacy is a default rather than
+            a setting? — are questions I bring to every product problem.
+          </p>
+          <p>
+            It also taught me that product exploration requires sustained iteration.
+            The interesting insights from Wave didn't emerge from the first version
+            — they emerged from shipping v1, watching how people used it, and building
+            v2 with the clarity that only comes from having been wrong the first time.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+
+<!-- ════════════════════════════════════════════════════════
+     CASE STUDY 05 — CLASSMATE
+     ════════════════════════════════════════════════════════ -->
+<article class="case-study" id="classmate">
+
+  <div class="case-header">
+    <div class="case-eyebrow">
+      <span class="case-index">Case Study 05</span>
+      <span class="case-type-tag">Enterprise UX · Multi-User Systems · Information Architecture</span>
+    </div>
+    <h2 class="case-title">ClassMate — Multi-User Education Platform Architecture</h2>
+    <p class="case-subtitle">
+      Redesigning a complex school management SaaS for mobile — distilling a feature-rich
+      web platform into a simple, role-aware experience across three distinct user personas.
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label">Type</div>
+        <div class="case-meta-value">Mobile Product Redesign</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Year</div>
+        <div class="case-meta-value">2022</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Users</div>
+        <div class="case-meta-value">Learners, Educators, Parents / Guardians</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <aside class="case-sidebar">
+      <div class="case-sidebar-title">ClassMate<br>Education Platform</div>
+      <ul class="case-nav">
+        <li><a href="#cm-context">Context</a></li>
+        <li><a href="#cm-challenge">Challenge</a></li>
+        <li><a href="#cm-architecture">Architecture Problem</a></li>
+        <li><a href="#cm-solution">Solution</a></li>
+        <li><a href="#cm-reflection">Reflection</a></li>
+      </ul>
+    </aside>
+
+    <div class="case-content">
+
+      <div class="block" id="cm-context">
+        <p class="block-label">Context</p>
+        <h2>A comprehensive web platform that couldn't be simplified by shrinking it</h2>
+        <p>
+          An established school management SaaS platform had built a powerful web experience
+          over many years — attendance tracking, progress reporting, learning materials,
+          messaging, calendars, and more. The problem: their users were spending increasing
+          time on mobile, and the web platform didn't adapt. Navigating core features
+          on a phone was slow, confusing, and error-prone.
+        </p>
+        <p>
+          The brief was to design a mobile app that gave users access to the platform's
+          core value — without simply porting the web experience to a smaller screen.
+          A responsive resize was not the answer. A reimagined information architecture was.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="cm-challenge">
+        <p class="block-label">Challenge</p>
+        <h2>Three different users. One platform. Completely different jobs to be done.</h2>
+        <p>
+          The most complex design challenge in ClassMate wasn't feature parity with the
+          web platform — it was the multi-persona problem. Learners, educators, and parents
+          use the same platform but for fundamentally different purposes:
+        </p>
+        <div class="decision-grid">
+          <div class="decision-cell">
+            <div class="decision-cell-label">Learner</div>
+            <p>Accesses learning materials, tracks personal progress, views timetable
+            and assignments. Needs clarity and focus. Less need for management features.</p>
+          </div>
+          <div class="decision-cell">
+            <div class="decision-cell-label">Educator</div>
+            <p>Manages attendance, posts content, monitors class progress, communicates
+            with students and parents. Needs efficiency tools and group management.</p>
+          </div>
+          <div class="decision-cell">
+            <div class="decision-cell-label">Parent / Guardian</div>
+            <p>Monitors attendance, reviews reports, receives school communications, manages
+            subscriptions. Needs visibility into the child's journey, not the system.</p>
+          </div>
+          <div class="decision-cell">
+            <div class="decision-cell-label">Shared Surface</div>
+            <p>Despite different needs, all three personas share navigation infrastructure
+            and certain communication surfaces — requiring the architecture to flex
+            without fragmenting.</p>
+          </div>
+        </div>
+        <p>
+          Designing one information architecture that serves three distinct jobs-to-be-done
+          — without creating a confusing, feature-bloated interface — was the central
+          design problem.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="cm-architecture">
+        <p class="block-label">Architecture Problem</p>
+        <h2>The actionMenu: one navigation pattern to unify complexity</h2>
+        <p>
+          The hardest single design problem on ClassMate was navigational. The platform's
+          features weren't just numerous — they were contextual. An educator's "Attendance"
+          feature applies to specific classes, specific campuses, specific subjects.
+          A flat feature list couldn't accommodate this dimensionality.
+        </p>
+        <p>
+          The solution was the <strong>actionMenu</strong> — a contextual navigation element
+          that provided multiple dynamic global actions from a single persistent component.
+          Rather than flat navigation to features, users navigated to context first (which
+          campus? which class? which subject?), and the actionMenu surfaced the relevant
+          capabilities for that context automatically.
+        </p>
+        <p>
+          This single architectural decision unlocked the entire redesign. Once the
+          contextual navigation layer was established, every complex feature of the platform
+          could be mapped cleanly to the mobile information architecture without requiring
+          bespoke navigation for each feature.
+        </p>
+
+        <div class="screen-placeholder screen-placeholder--mid">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span>[ ClassMate — actionMenu Component ]</span>
+        </div>
+        <p class="screen-caption">The actionMenu: context-first navigation that surfaces relevant capabilities dynamically.</p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="cm-solution">
+        <p class="block-label">Solution</p>
+        <h2>A mobile architecture that serves three users from one shared system</h2>
+        <p>
+          The final architecture delivered five core sections accessible to all personas —
+          live dashboard, class calendar, messaging, announcements, and learning hub —
+          with role-aware sub-sections that surfaced different capabilities and content
+          depending on authenticated user type.
+        </p>
+        <p>
+          A parent viewing the dashboard sees their child's attendance, upcoming events,
+          and school communications. An educator viewing the same dashboard sees their
+          class list, today's schedule, and pending tasks. A learner sees their
+          timetable, learning progress, and recent assignments.
+        </p>
+        <p>
+          Same architecture. Same navigation infrastructure. Completely different job
+          completion for each user — without requiring three separate apps or three
+          separate codebases.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="block" id="cm-reflection">
+        <p class="block-label">Reflection</p>
+        <div class="outcome-block">
+          <div class="outcome-label">What ClassMate demonstrated</div>
+          <p>
+            ClassMate was an exercise in what I'd call systems reduction — taking a
+            genuinely complex, feature-rich product and finding the architectural
+            pattern that makes complexity manageable without hiding it.
+          </p>
+          <p>
+            The lesson that carried forward: good information architecture doesn't simplify
+            by removing capability. It simplifies by finding the right abstraction — the
+            single navigational layer or design pattern that makes every other design
+            decision easier. The actionMenu was that abstraction for ClassMate.
+          </p>
+          <p>
+            Finding that abstraction — the thing that, once designed, unlocks everything
+            else — is one of the most valuable things a product designer can do on
+            a complex systems problem.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT
+     ════════════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <p class="section-label">About</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a Senior Product Designer with 11+ years of experience designing
+        AI-powered, privacy-conscious, and interaction-focused digital products
+        across enterprise and consumer platforms.
+      </p>
+      <p>
+        My work spans the full spectrum of product design — from strategy and
+        discovery through interaction design, systems design, and delivery.
+        I'm most at home in complex, ambiguous product problems where the most
+        important design work happens before any pixels are placed.
+      </p>
+      <p>
+        I currently work at Euromonitor International, leading design on
+        AI-powered search and assistant experiences for Passport — a global
+        market intelligence platform used by enterprise clients worldwide.
+      </p>
+      <p>
+        I'm interested in roles where design operates at the intersection of
+        AI capability, user trust, and complex information architecture — and
+        where the design team is expected to think strategically, not just execute.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <div class="about-meta-block">
+        <div class="about-meta-label">Currently</div>
+        <ul class="about-meta-list">
+          <li>Senior Product Designer, Euromonitor International</li>
+          <li>Founder, Lank Chilled Design</li>
+        </ul>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Focus Areas</div>
+        <ul class="about-meta-list">
+          <li>AI / Search Experience Design</li>
+          <li>Enterprise Product Design</li>
+          <li>Interaction Architecture</li>
+          <li>Privacy-First Systems</li>
+          <li>Product Discovery &amp; Strategy</li>
+        </ul>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Tools</div>
+        <ul class="about-meta-list">
+          <li>Figma · FigJam · Cursor</li>
+          <li>AI-assisted design workflows</li>
+          <li>Adobe Creative Suite</li>
+        </ul>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Contact</div>
+        <ul class="about-meta-list">
+          <li><a href="mailto:mike@lankchilled.com" style="border-bottom: 1px solid var(--border); padding-bottom: 1px;">mike@lankchilled.com</a></li>
+          <li>Cape Town, South Africa</li>
+          <li>Open to remote-first roles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer">
+    <div class="footer-left">Michael Robson · Senior Product Designer · 2026</div>
+    <div class="footer-right">
+      <a href="mailto:mike@lankchilled.com">mike@lankchilled.com</a>
+      &nbsp;·&nbsp;
+      <a href="Michael_Robson_Resume_2026.pdf">Resume PDF</a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   DARK MODE
+   ════════════════════════════════════════════════════════════ */
+const html        = document.documentElement;
+const toggleBtn   = document.getElementById('themeToggle');
+const iconSun     = document.getElementById('iconSun');
+const iconMoon    = document.getElementById('iconMoon');
+
+function applyTheme(dark) {
+  if (dark) {
+    html.setAttribute('data-theme', 'dark');
+    iconSun.style.display  = 'block';
+    iconMoon.style.display = 'none';
+  } else {
+    html.removeAttribute('data-theme');
+    iconSun.style.display  = 'none';
+    iconMoon.style.display = 'block';
+  }
+}
+
+// Initialise from localStorage, then system preference
+const stored = localStorage.getItem('theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(stored ? stored === 'dark' : prefersDark);
+
+toggleBtn.addEventListener('click', () => {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  applyTheme(!isDark);
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+});
+
+/* ════════════════════════════════════════════════════════════
+   SIDEBAR: active section tracking
+   ════════════════════════════════════════════════════════════ */
+const sidebarLinks = document.querySelectorAll('.case-nav a');
+
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sidebarLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  },
+  { rootMargin: '-20% 0px -70% 0px' }
+);
+
+document.querySelectorAll('[id]').forEach(s => sectionObserver.observe(s));
+
+/* ════════════════════════════════════════════════════════════
+   TOP NAV: active project tracking
+   Projects are the <article> elements with id matching nav data-project attrs.
+   We highlight the corresponding top-nav link while the user is inside
+   that case study article, and clear it when they leave.
+   ════════════════════════════════════════════════════════════ */
+const topNavProjectLinks = document.querySelectorAll('.nav-links a[data-project]');
+const caseStudies        = document.querySelectorAll('.case-study[id]');
+
+const projectObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      const projectId = entry.target.id;
+      topNavProjectLinks.forEach(link => {
+        if (link.dataset.project === projectId) {
+          link.classList.toggle('nav-active', entry.isIntersecting);
+        }
+      });
+    });
+  },
+  // Trigger as soon as the article is at least 5% visible; clear when fully gone
+  { threshold: [0.05] }
+);
+
+caseStudies.forEach(cs => projectObserver.observe(cs));
+</script>
+
+</body>
+</html>
